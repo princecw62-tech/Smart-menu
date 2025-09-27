@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Digital Cafe Menu Template</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /*
+         * 1. CSS Variables for Easy Customization (Section 4 in the plan)
+         * A buyer only needs to change these two lines to change the look!
+         */
+        :root {
+            --primary-color: #A0522D; /* Earthy Brown for an inviting cafe feel */
+            --background-color: #F8F4E3; /* Creamy off-white */
+            --text-color: #333333;
+            --light-text-color: #666666;
+            --accent-color: #E8B949; /* Gold accent */
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* === Base Styles === */
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* === Header and Search === */
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin: 0;
+        }
+
+        header p {
+            color: var(--light-text-color);
+            margin-top: 5px;
+        }
+
+        #search-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        #search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #search-input:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* === Menu Section Styles === */
+        .menu-section {
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+
+        .menu-section h2 {
+            font-size: 2em;
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 2px dashed var(--light-text-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Menu Grid for Mobile and Desktop */
+        #menu-list {
+            display: grid;
+            grid-template-columns: 1fr; /* Single column on small screens */
+            gap: 25px;
+        }
+        
+        @media (min-width: 600px) {
+            #menu-list {
+                grid-template-columns: 1fr 1fr; /* Two columns on larger screens */
+            }
+        }
+
+        .menu-item {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .item-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .item-price {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .item-description {
+            font-size: 0.9em;
+            color: var(--light-text-color);
+            margin: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .tag-new {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .tag-vegan {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+
+        /* === Footer === */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 1px dashed var(--light-text-color);
+            font-size: 0.9em;
+            color: var(--light-text-color);
+        }
+        
+        /* Message for No Results */
+        #no-results {
+            text-align: center;
+            font-size: 1.2em;
+            color: var(--light-text-color);
+            margin-top: 40px;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>[CAFE NAME] Digital Menu</h1>
+        <p>Your daily dose of fresh coffee and delicious bites.</p>
+        <p>Scan this QR code with your phone camera to view the menu!</p>
+    </header>
+
+    <div class="container">
+        
+        <div id="search-container">
+            <input type="text" id="search-input" placeholder="Search for a drink or food item...">
+        </div>
+
+        <div id="menu-list">
+            </div>
+        
+        <div id="no-results">
+            <p>No menu items match your search. Try another word!</p>
+        </div>
+        
+    </div>
+
+    <footer>
+        <p>Operating Hours: Mon - Fri: 7am - 5pm | Sat - Sun: 8am - 3pm</p>
+        <p>&copy; 2024 [CAFE NAME]. Template by You.</p>
+    </footer>
+
+    <script>
+        // 2. THE MENU DATA (JSON structure for easy editing)
+        const cafeMenuData = [
+            {
+                name: "Espresso Drinks",
+                items: [
+                    { name: "Americano", price: "₹150", description: "Classic and bold, served hot or iced." },
+                    { name: "Flat White", price: "₹180", description: "Smooth and velvety, a perfect balance.", tags: ["New"] },
+                    { name: "Mocha", price: "₹220", description: "Chocolate, espresso, and steamed milk." },
+                    { name: "Espresso Shot", price: "₹100", description: "A potent single or double shot." }
+                ]
+            },
+            {
+                name: "Pastries & Sweets",
+                items: [
+                    { name: "Butter Croissant", price: "₹120", description: "Flaky, buttery goodness, baked fresh daily." },
+                    { name: "Vegan Muffin", price: "₹180", description: "Oats, banana, and walnut—no animal products.", tags: ["Vegan"] },
+                    { name: "Lemon Drizzle Cake", price: "₹150", description: "Tangy and sweet, a perfect afternoon treat." }
+                ]
+            },
+            {
+                name: "Breakfast & Lunch",
+                items: [
+                    { name: "Avo Toast", price: "₹250", description: "Smashed avocado on sourdough with chili flakes.", tags: ["Vegan"] },
+                    { name: "Ham & Cheese Panini", price: "₹280", description: "Pressed sandwich with house-cured ham." },
+                    { name: "Yogurt Parfait", price: "₹190", description: "Layers of Greek yogurt, granola, and fresh berries." }
+                ]
+            }
+        ];
+
+        // 3. THE JAVASCRIPT LOGIC
+        
+        const menuList = document.getElementById('menu-list');
+        const searchInput = document.getElementById('search-input');
+        const noResultsMessage = document.getElementById('no-results');
+
+        // Function to generate the HTML for a single menu item
+        function createMenuItemHTML(item) {
+            const tagsHtml = (item.tags || []).map(tag => {
+                const className = tag.toLowerCase().replace(/\s/g, '-');
+                return `<span class="tag tag-${className}">${tag}</span>`;
+            }).join('');
+            
+            return `
+                <div class="menu-item" data-search="${item.name.toLowerCase()} ${item.description.toLowerCase()} ${item.tags ? item.tags.join(' ').toLowerCase() : ''}">
+                    <div class="item-header">
+                        <h3 class="item-name">${item.name}</h3>
+                        <span class="item-price">${item.price}</span>
+                    </div>
+                    <p class="item-description">${item.description}</p>
+                    ${tagsHtml}
+                </div>
+            `;
+        }
+
+        // Function to generate the HTML for an entire menu section
+        function createMenuSectionHTML(section) {
+            const itemsHtml = section.items.map(createMenuItemHTML).join('');
+            
+            return `
+                <div class="menu-section" data-section="${section.name.toLowerCase()}">
+                    <h2>${section.name}</h2>
+                    ${itemsHtml}
+                </div>
+            `;
+        }
+        
+        // Function to render the entire menu
+        function renderMenu(data) {
+            menuList.innerHTML = ''; // Clear previous content
+            data.forEach(section => {
+                menuList.insertAdjacentHTML('beforeend', createMenuSectionHTML(section));
+            });
+        }
+        
+        // Initial rendering of the full menu
+        renderMenu(cafeMenuData);
+        
+        // Search Filter Logic (The valuable "Selling" feature)
+        searchInput.addEventListener('input', (event) => {
+            const searchTerm = event.target.value.toLowerCase().trim();
+            const allItems = document.querySelectorAll('.menu-item');
+            let foundCount = 0;
+
+            allItems.forEach(item => {
+                const searchData = item.getAttribute('data-search');
+                const section = item.closest('.menu-section');
+                
+                if (searchData.includes(searchTerm)) {
+                    item.style.display = 'block'; // Show item
+                    foundCount++;
+                } else {
+                    item.style.display = 'none'; // Hide item
+                }
+            });
+
+            // Logic to hide/show entire sections and the no-results message
+            document.querySelectorAll('.menu-section').forEach(section => {
+                const visibleItemsInSection = section.querySelectorAll('.menu-item:not([style*="display: none"])').length;
+                if (visibleItemsInSection === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+            
+            // Show/hide no results message
+            if (foundCount === 0 && searchTerm.length > 0) {
+                noResultsMessage.style.display = 'block';
+            } else {
+                noResultsMessage.style.display = 'none';
+            }
+        });
+
+    </script>
+</body>
+</html>
